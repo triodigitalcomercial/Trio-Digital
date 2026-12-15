@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trio Digital | Sua presença digital começa aqui.</title>
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuração personalizada do Tailwind e Estilos da Marca -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        trio: {
+                            black: '#0B0B0D',
+                            graphite: '#16161A',
+                            card: '#1D1D22',
+                            gray: '#2B2B2E',
+                            gold: '#D4A017',
+                            goldLight: '#F3D06B',
+                            goldDark: '#9E740B',
+                            blue: '#0B5CFF',
+                            purple: '#7A3EFF',
+                            green: '#10B981',
+                            orange: '#F97316'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0B0D;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Gradientes Dourados Metálicos */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F5D57A 0%, #D4A017 50%, #A6790A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #E5B83B 0%, #D4A017 55%, #9E7308 100%);
+        }
+
+        .bg-gold-gradient:hover {
+            background: linear-gradient(135deg, #F3CA58 0%, #DFAC22 55%, #B5860E 100%);
+        }
+
+        .border-gold-subtle {
+            border-color: rgba(212, 160, 23, 0.25);
+        }
+
+        .border-gold-glow:hover {
+            border-color: rgba(212, 160, 23, 0.65);
+            box-shadow: 0 10px 30px -10px rgba(212, 160, 23, 0.2);
+        }
+
+        /* Elementos gráficos de luz e ondas */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(212, 160, 23, 0.14) 0%, rgba(11, 11, 13, 0) 65%);
+        }
+
+        .diagonal-stripes {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(212, 160, 23, 0.06),
+                rgba(212, 160, 23, 0.06) 8px,
+                transparent 8px,
+                transparent 20px
+            );
+        }
+
+        /* Transições suaves entre páginas (SPA) */
+        .page-view {
+            display: none;
+            animation: fadeInSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0B0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2B2B2E;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4A017;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-trio-gold selection:text-trio-black">
+
+    <!-- ================= NAVBAR FIXA ================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-trio-black/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotipo Trio Digital (SVG fiel à identidade visual) -->
+                <button onclick="navigateTo('inicio')" class="flex items-center gap-3 text-left focus:outline-none group" aria-label="Trio Digital - Início">
+                    <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="transition-transform duration-300 group-hover:scale-105">
+                        <defs>
+                            <linearGradient id="goldRibbon1" x1="8" y1="8" x2="54" y2="34" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FCE18D"/>
+                                <stop offset="45%" stop-color="#D4A017"/>
+                                <stop offset="100%" stop-color="#8A6104"/>
+                            </linearGradient>
+                            <linearGradient id="goldRibbon2" x1="12" y1="10" x2="18" y2="54" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#B8860B"/>
+                                <stop offset="50%" stop-color="#F5D372"/>
+                                <stop offset="100%" stop-color="#7C5603"/>
+                            </linearGradient>
+                            <linearGradient id="silverRibbon" x1="14" y1="52" x2="56" y2="30" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#8E9299"/>
+                                <stop offset="50%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#A1A5AC"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Lado esquerdo vertical dourado -->
+                        <path d="M12 13C12 9.5 16 7.5 19 9.5L21 11V53L19 54.5C16 56.5 12 54.5 12 51V13Z" fill="url(#goldRibbon2)"/>
+                        <!-- Fita superior diagonal dourada -->
+                        <path d="M14 10.5C16.5 8.5 20 8.5 23 10.2L53 27.5C56 29.2 56 33.5 53 35.2L47 38.5L18 21.5V13.5L14 10.5Z" fill="url(#goldRibbon1)"/>
+                        <!-- Fita inferior diagonal prateada/branca -->
+                        <path d="M18 42.5L47 25.5L53 28.8C56 30.5 56 34.8 53 36.5L23 53.8C20 55.5 16.5 55.5 14 53.5L18 50.5V42.5Z" fill="url(#silverRibbon)"/>
+                    </svg>
+                    <div class="h-9 w-[1.5px] bg-gradient-to-b from-trio-goldLight via-trio-gold to-trio-goldDark"></div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-heading font-extrabold text-2xl tracking-wider text-white">TRIO</span>
+                        <span class="font-heading font-semibold text-[10px] tracking-[0.38em] text-trio-gold mt-1">DIGITAL</span>
+                    </div>
+                </button>
+
+                <!-- Links de Navegação Desktop -->
+                <nav class="hidden lg:flex items-center space-x-1" id="desktop-nav">
+                    <button onclick="navigateTo('inicio')" data-nav="inicio" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-white bg-white/10">Início</button>
+                    <button onclick="navigateTo('servicos')" data-nav="servicos" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-gray-300 hover:text-white hover:bg-white/5">Serviços</button>
+                    <button onclick="navigateTo('site')" data-nav="site" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-gray-300 hover:text-white hover:bg-white/5">Site</button>
+                    <button onclick="navigateTo('sobre')" data-nav="sobre" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-gray-300 hover:text-white hover:bg-white/5">Sobre a Trio</button>
+                    <button onclick="navigateTo('conteudos')" data-nav="conteudos" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-gray-300 hover:text-white hover:bg-white/5">Conteúdos</button>
+                    <button onclick="navigateTo('contato')" data-nav="contato" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-gray-300 hover:text-white hover:bg-white/5">Contato</button>
+                </nav>
+
+                <!-- CTA Desktop + Botão Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <button onclick="navigateTo('contato')" class="hidden sm:inline-flex items-center gap-2 bg-gold-gradient text-trio-black font-heading font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-trio-gold/20 transition-all transform hover:-translate-y-0.5">
+                        <span>Fale com a Trio</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-trio-card border border-white/10 text-gray-200 hover:text-trio-gold focus:outline-none" aria-label="Abrir Menu">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-trio-graphite border-b border-white/10 px-4 pt-2 pb-6 space-y-1.5">
+            <button onclick="navigateTo('inicio')" data-nav="inicio" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-white bg-white/10">Início</button>
+            <button onclick="navigateTo('servicos')" data-nav="servicos" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Serviços</button>
+            <button onclick="navigateTo('site')" data-nav="site" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Site (Formatos Web)</button>
+            <button onclick="navigateTo('sobre')" data-nav="sobre" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Sobre a Trio</button>
+            <button onclick="navigateTo('conteudos')" data-nav="conteudos" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Conteúdos</button>
+            <button onclick="navigateTo('contato')" data-nav="contato" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl text-base font-medium text-gray-300 hover:bg-white/5 hover:text-white">Contato</button>
+            <div class="pt-3">
+                <button onclick="navigateTo('contato')" class="w-full flex items-center justify-center gap-2 bg-gold-gradient text-trio-black font-heading font-bold text-base px-5 py-3.5 rounded-xl">
+                    <span>Fale com a Trio</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= CONTEÚDO PRINCIPAL (SPA VIEWS) ================= -->
+    <main class="pt-20 min-h-screen">
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 1: INÍCIO                                          -->
+        <!-- ========================================================= -->
+        <section id="page-inicio" class="page-view active">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden ambient-glow pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-white/5">
+                <!-- Ondas douradas decorativas em SVG -->
+                <svg class="absolute bottom-0 left-0 w-full h-36 pointer-events-none opacity-30" viewBox="0 0 1440 200" fill="none" preserveAspectRatio="none">
+                    <path d="M-100 140 C 300 40, 650 220, 1050 90 C 1250 30, 1400 70, 1550 50" stroke="url(#heroWaveGrad)" stroke-width="2" fill="none"/>
+                    <path d="M-100 175 C 350 90, 700 240, 1150 115 C 1320 65, 1450 95, 1550 85" stroke="url(#heroWaveGrad)" stroke-width="1" stroke-opacity="0.5" fill="none"/>
+                    <defs>
+                        <linearGradient id="heroWaveGrad" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#D4A017" stop-opacity="0"/>
+                            <stop offset="50%" stop-color="#F3D06B" stop-opacity="1"/>
+                            <stop offset="100%" stop-color="#D4A017" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-trio-card border border-gold-subtle">
+                                <span class="w-2 h-2 rounded-full bg-trio-gold animate-pulse"></span>
+                                <span class="text-xs font-heading font-semibold tracking-wider uppercase text-trio-goldLight">Agência de Presença Digital</span>
+                            </div>
+
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+                                Sua presença digital <span class="text-gold-gradient">começa aqui.</span>
+                            </h1>
+
+                            <p class="text-lg sm:text-xl text-gray-300 leading-relaxed max-w-2xl">
+                                Soluções digitais acessíveis e estratégicas para colocar pequenos e médios negócios em destaque, gerar oportunidades e impulsionar resultados.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                                <button onclick="navigateTo('contato')" class="inline-flex items-center justify-center gap-2.5 bg-gold-gradient text-trio-black font-heading font-bold px-7 py-4 rounded-xl shadow-lg shadow-trio-gold/25 transition-all transform hover:-translate-y-0.5">
+                                    <span>Fale com a Trio</span>
+                                    <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                                </button>
+                                <button onclick="navigateTo('servicos')" class="inline-flex items-center justify-center gap-2.5 bg-trio-card hover:bg-trio-gray text-white border border-white/15 font-heading font-semibold px-7 py-4 rounded-xl transition-all">
+                                    <span>Conhecer Soluções</span>
+                                </button>
+                            </div>
+
+                            <!-- Micro-indicadores de confiança -->
+                            <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-400">
+                                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold"></i> Estratégia sem fórmulas prontas</span>
+                                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold"></i> Linguagem clara e próxima</span>
+                                <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold"></i> Foco em negócios reais</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Visual Estratégico no Hero -->
+                        <div class="lg:col-span-5">
+                            <div class="relative bg-gradient-to-b from-trio-card to-trio-graphite border border-gold-subtle rounded-3xl p-6 sm:p-8 shadow-2xl">
+                                <div class="absolute -top-3 -right-3 bg-trio-black border border-trio-gold/40 px-3.5 py-1.5 rounded-full text-xs font-heading font-semibold text-trio-gold shadow-md">
+                                    Ecossistema Digital
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                        <div>
+                                            <p class="text-xs uppercase tracking-widest text-gray-400">Objetivo da Marca</p>
+                                            <h3 class="font-heading font-bold text-lg text-white mt-0.5">Ser encontrado, compreendido e escolhido</h3>
+                                        </div>
+                                        <div class="w-11 h-11 rounded-2xl bg-trio-gold/15 border border-trio-gold/30 flex items-center justify-center text-trio-gold shrink-0">
+                                            <i data-lucide="compass" class="w-6 h-6"></i>
+                                        </div>
+                                    </div>
+
+                                    <!-- 4 frentes visuais -->
+                                    <div class="grid grid-cols-2 gap-3 pt-1">
+                                        <div onclick="navigateTo('servicos')" class="cursor-pointer bg-trio-black/60 hover:bg-trio-black border border-white/10 hover:border-trio-blue/50 p-4 rounded-2xl transition-all group">
+                                            <span class="inline-block w-2 h-2 rounded-full bg-trio-blue mb-2"></span>
+                                            <p class="font-heading font-semibold text-sm text-white group-hover:text-trio-gold transition-colors">Google Meu Negócio</p>
+                                            <p class="text-xs text-gray-400 mt-1">Visibilidade local e Maps</p>
+                                        </div>
+
+                                        <div onclick="navigateTo('servicos')" class="cursor-pointer bg-trio-black/60 hover:bg-trio-black border border-white/10 hover:border-trio-purple/50 p-4 rounded-2xl transition-all group">
+                                            <span class="inline-block w-2 h-2 rounded-full bg-trio-purple mb-2"></span>
+                                            <p class="font-heading font-semibold text-sm text-white group-hover:text-trio-gold transition-colors">Redes Sociais</p>
+                                            <p class="text-xs text-gray-400 mt-1">Conteúdo com intenção</p>
+                                        </div>
+
+                                        <div onclick="navigateTo('site')" class="cursor-pointer bg-trio-black/60 hover:bg-trio-black border border-white/10 hover:border-trio-green/50 p-4 rounded-2xl transition-all group">
+                                            <span class="inline-block w-2 h-2 rounded-full bg-trio-green mb-2"></span>
+                                            <p class="font-heading font-semibold text-sm text-white group-hover:text-trio-gold transition-colors">Criação de Sites</p>
+                                            <p class="text-xs text-gray-400 mt-1">Hot Site, Mini Site e Site</p>
+                                        </div>
+
+                                        <div onclick="navigateTo('servicos')" class="cursor-pointer bg-trio-black/60 hover:bg-trio-black border border-white/10 hover:border-trio-orange/50 p-4 rounded-2xl transition-all group">
+                                            <span class="inline-block w-2 h-2 rounded-full bg-trio-orange mb-2"></span>
+                                            <p class="font-heading font-semibold text-sm text-white group-hover:text-trio-gold transition-colors">Diagnóstico</p>
+                                            <p class="text-xs text-gray-400 mt-1">Raio-X do seu perfil</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-trio-gold/10 border border-trio-gold/25 rounded-2xl p-4 flex items-center justify-between gap-3">
+                                        <p class="text-xs sm:text-sm text-gray-200">Não sabe qual é o próximo passo ideal para sua empresa?</p>
+                                        <button onclick="navigateTo('site')" class="text-xs font-heading font-bold text-trio-gold hover:underline shrink-0">Fazer Quiz →</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pilares de Posicionamento -->
+            <div class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-trio-gold">Conceito da Marca</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Por que escolher a Trio Digital?</h2>
+                    <p class="text-gray-400 mt-3">Combinamos visão estratégica e execução prática respeitando a realidade financeira e operacional de cada cliente.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-trio-card border border-white/10 border-gold-glow rounded-2xl p-6 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-trio-gold/10 border border-trio-gold/30 flex items-center justify-center text-trio-gold mb-5">
+                            <i data-lucide="gem" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white">Autoridade</h3>
+                        <p class="text-sm text-gray-400 mt-2 leading-relaxed">Especialistas em presença digital com comunicação organizada, coerente e profissional.</p>
+                    </div>
+
+                    <div class="bg-trio-card border border-white/10 border-gold-glow rounded-2xl p-6 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-trio-gold/10 border border-trio-gold/30 flex items-center justify-center text-trio-gold mb-5">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white">Resultados</h3>
+                        <p class="text-sm text-gray-400 mt-2 leading-relaxed">Foco em visibilidade e geração de novas oportunidades comerciais para o seu negócio.</p>
+                    </div>
+
+                    <div class="bg-trio-card border border-white/10 border-gold-glow rounded-2xl p-6 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-trio-gold/10 border border-trio-gold/30 flex items-center justify-center text-trio-gold mb-5">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white">Proximidade</h3>
+                        <p class="text-sm text-gray-400 mt-2 leading-relaxed">Soluções acessíveis e sem complicação. Você participa das decisões e entende cada escolha.</p>
+                    </div>
+
+                    <div class="bg-trio-card border border-white/10 border-gold-glow rounded-2xl p-6 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-trio-gold/10 border border-trio-gold/30 flex items-center justify-center text-trio-gold mb-5">
+                            <i data-lucide="rocket" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white">Crescimento</h3>
+                        <p class="text-sm text-gray-400 mt-2 leading-relaxed">Evolução contínua da sua marca no ambiente digital acompanhando o ritmo da empresa.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prévia dos Principais Serviços -->
+            <div class="py-16 lg:py-24 bg-trio-graphite/70 border-y border-white/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                        <div>
+                            <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-trio-gold">O que fazemos</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Soluções pensadas para o seu momento</h2>
+                        </div>
+                        <button onclick="navigateTo('servicos')" class="inline-flex items-center gap-2 text-trio-gold font-heading font-semibold hover:underline">
+                            <span>Ver todos os detalhes</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-trio-card border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="w-11 h-11 rounded-xl bg-trio-purple/15 text-trio-purple flex items-center justify-center mb-4">
+                                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-lg text-white">Gestão de Redes Sociais</h3>
+                                <p class="text-sm text-gray-400 mt-2">Planejamento editorial, criação de posts e stories, campanhas e análise de métricas para comunicar com intenção.</p>
+                            </div>
+                            <button onclick="navigateTo('servicos')" class="mt-6 text-xs font-heading font-bold uppercase tracking-wider text-trio-gold hover:text-trio-goldLight flex items-center gap-1">
+                                Explorar serviço <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-trio-card border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="w-11 h-11 rounded-xl bg-trio-orange/15 text-trio-orange flex items-center justify-center mb-4">
+                                    <i data-lucide="search-check" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-lg text-white">Diagnóstico de Perfil</h3>
+                                <p class="text-sm text-gray-400 mt-2">Análise completa da bio, identidade visual, destaques e jornada do visitante com plano de ação priorizado.</p>
+                            </div>
+                            <button onclick="navigateTo('servicos')" class="mt-6 text-xs font-heading font-bold uppercase tracking-wider text-trio-gold hover:text-trio-goldLight flex items-center gap-1">
+                                Explorar serviço <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-trio-card border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="w-11 h-11 rounded-xl bg-trio-blue/15 text-trio-blue flex items-center justify-center mb-4">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-lg text-white">Google Meu Negócio</h3>
+                                <p class="text-sm text-gray-400 mt-2">Organização e otimização no Google e Maps para clientes da sua região encontrarem e confiarem na sua empresa.</p>
+                            </div>
+                            <button onclick="navigateTo('servicos')" class="mt-6 text-xs font-heading font-bold uppercase tracking-wider text-trio-gold hover:text-trio-goldLight flex items-center gap-1">
+                                Explorar serviço <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-trio-card border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="w-11 h-11 rounded-xl bg-trio-green/15 text-trio-green flex items-center justify-center mb-4">
+                                    <i data-lucide="globe" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-heading font-bold text-lg text-white">Criação de Sites</h3>
+                                <p class="text-sm text-gray-400 mt-2">Hot Site, Mini Site ou Site Completo para fortalecer sua autoridade e ir além das redes sociais.</p>
+                            </div>
+                            <button onclick="navigateTo('site')" class="mt-6 text-xs font-heading font-bold uppercase tracking-wider text-trio-gold hover:text-trio-goldLight flex items-center gap-1">
+                                Comparar formatos <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Método em 3 Movimentos -->
+            <div class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-trio-gold">Como Trabalhamos</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Nosso método em 3 movimentos</h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="relative bg-trio-card border border-white/10 rounded-3xl p-8">
+                        <span class="font-heading font-extrabold text-5xl text-trio-gold/20 absolute top-6 right-8">01</span>
+                        <div class="w-12 h-12 rounded-2xl bg-gold-gradient text-trio-black flex items-center justify-center font-heading font-bold mb-6">
+                            <i data-lucide="ear" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white">Escutar</h3>
+                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">
+                            Entendemos o momento do negócio, seus objetivos, desafios e as características que tornam a sua marca única para priorizar o que realmente importa.
+                        </p>
+                    </div>
+
+                    <div class="relative bg-trio-card border border-white/10 rounded-3xl p-8">
+                        <span class="font-heading font-extrabold text-5xl text-trio-gold/20 absolute top-6 right-8">02</span>
+                        <div class="w-12 h-12 rounded-2xl bg-gold-gradient text-trio-black flex items-center justify-center font-heading font-bold mb-6">
+                            <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white">Desenhar</h3>
+                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">
+                            Transformamos o diagnóstico em direção visual e estratégica, organizando a comunicação em uma solução viável e alinhada aos seus objetivos.
+                        </p>
+                    </div>
+
+                    <div class="relative bg-trio-card border border-white/10 rounded-3xl p-8">
+                        <span class="font-heading font-extrabold text-5xl text-trio-gold/20 absolute top-6 right-8">03</span>
+                        <div class="w-12 h-12 rounded-2xl bg-gold-gradient text-trio-black flex items-center justify-center font-heading font-bold mb-6">
+                            <i data-lucide="trending-up" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-white">Movimentar</h3>
+                        <p class="text-gray-400 mt-3 text-sm leading-relaxed">
+                            Tiramos a estratégia do papel com consistência, ritmo e intenção, acompanhando resultados e evoluindo a presença digital continuamente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Para quem a Trio trabalha -->
+            <div class="pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-r from-trio-card via-trio-graphite to-trio-card border border-gold-subtle rounded-3xl p-8 sm:p-12 diagonal-stripes">
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5">
+                            <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-trio-gold">Público-Alvo</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Para quem a Trio trabalha</h2>
+                            <p class="text-gray-300 mt-3 text-sm sm:text-base leading-relaxed">
+                                Atendemos pequenos e médios negócios que desejam organizar sua comunicação e transformar visibilidade em oportunidades reais.
+                            </p>
+                            <button onclick="navigateTo('contato')" class="mt-6 inline-flex items-center gap-2 bg-gold-gradient text-trio-black font-heading font-bold text-sm px-6 py-3 rounded-xl">
+                                <span>Agendar conversa inicial</span>
+                                <i data-lucide="message-square" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-3">
+                            <div class="bg-trio-black/70 border border-white/10 rounded-xl p-3.5 flex items-center gap-3">
+                                <i data-lucide="store" class="w-5 h-5 text-trio-gold shrink-0"></i>
+                                <span class="text-sm text-gray-200">Empresas locais que querem destaque no Google</span>
+                            </div>
+                            <div class="bg-trio-black/70 border border-white/10 rounded-xl p-3.5 flex items-center gap-3">
+                                <i data-lucide="briefcase" class="w-5 h-5 text-trio-gold shrink-0"></i>
+                                <span class="text-sm text-gray-200">Profissionais autônomos e liberais</span>
+                            </div>
+                            <div class="bg-trio-black/70 border border-white/10 rounded-xl p-3.5 flex items-center gap-3">
+                                <i data-lucide="stethoscope" class="w-5 h-5 text-trio-gold shrink-0"></i>
+                                <span class="text-sm text-gray-200">Lojas, clínicas, escritórios e restaurantes</span>
+                            </div>
+                            <div class="bg-trio-black/70 border border-white/10 rounded-xl p-3.5 flex items-center gap-3">
+                                <i data-lucide="refresh-cw" class="w-5 h-5 text-trio-gold shrink-0"></i>
+                                <span class="text-sm text-gray-200">Marcas que precisam de consistência nas redes</span>
+                            </div>
+                            <div class="bg-trio-black/70 border border-white/10 rounded-xl p-3.5 flex items-center gap-3">
+                                <i data-lucide="layout" class="w-5 h-5 text-trio-gold shrink-0"></i>
+                                <span class="text-sm text-gray-200">Negócios que desejam criar um site profissional</span>
+                            </div>
+                            <div class="bg-trio-black/70 border border-white/10 rounded-xl p-3.5 flex items-center gap-3">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-trio-gold shrink-0"></i>
+                                <span class="text-sm text-gray-200">Empreendedores iniciando sua presença digital</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 2: SERVIÇOS                                        -->
+        <!-- ========================================================= -->
+        <section id="page-servicos" class="page-view">
+            <div class="ambient-glow pt-12 pb-12 border-b border-white/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-trio-gold">Nossas Soluções</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">Serviços da Trio Digital</h1>
+                    <p class="text-gray-300 mt-4 text-base sm:text-lg">
+                        Cada negócio possui uma história e uma necessidade diferente. Conheça nossas frentes de atuação e veja tudo o que está incluído em cada entrega.
+                    </p>
+                </div>
+            </div>
+
+            <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <!-- Serviço 1: Gestão de Redes Sociais -->
+                <div class="bg-trio-card border border-white/10 hover:border-trio-purple/50 rounded-3xl p-6 sm:p-10 transition-all">
+                    <div class="grid lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-trio-purple/15 text-trio-purple text-xs font-heading font-semibold">
+                                <i data-lucide="instagram" class="w-4 h-4"></i> Presença Contínua
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Gestão de Redes Sociais</h2>
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                Organiza a presença da marca e transforma os canais digitais em pontos de contato mais claros e consistentes. Cada publicação é pensada com intenção para esclarecer diferenciais e gerar relacionamento.
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-3">
+                                <button onclick="requestService('Gestão de Redes Sociais')" class="bg-gold-gradient text-trio-black font-heading font-bold text-sm px-5 py-3 rounded-xl">
+                                    Solicitar Gestão
+                                </button>
+                                <button onclick="toggleDeliverables('deliv-social', this)" class="bg-trio-black border border-white/15 hover:border-trio-gold text-white font-heading font-semibold text-sm px-5 py-3 rounded-xl inline-flex items-center gap-2">
+                                    <span>Ocultar entregáveis</span>
+                                    <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="deliv-social" class="lg:col-span-7 bg-trio-black/60 border border-white/10 rounded-2xl p-6">
+                            <h3 class="font-heading font-semibold text-sm uppercase tracking-wider text-trio-gold mb-4">O que a gestão contempla:</h3>
+                            <div class="grid sm:grid-cols-2 gap-3 text-sm text-gray-200">
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Planejamento editorial estratégico</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Definição de temas e formatos de conteúdo</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Criação de posts e stories profissionais</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Organização de campanhas pontuais</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Alinhamento visual da comunicação</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Acompanhamento de métricas e leitura de resultados</span></div>
+                                <div class="flex items-start gap-2.5 sm:col-span-2"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Ajustes contínuos para melhorar o desempenho do perfil</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Serviço 2: Diagnóstico de Perfil -->
+                <div class="bg-trio-card border border-white/10 hover:border-trio-orange/50 rounded-3xl p-6 sm:p-10 transition-all">
+                    <div class="grid lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-trio-orange/15 text-trio-orange text-xs font-heading font-semibold">
+                                <i data-lucide="search-check" class="w-4 h-4"></i> Análise & Clareza
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Diagnóstico de Perfil</h2>
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                Análise completa da comunicação digital da empresa. Ideal para negócios que sentem que o perfil atual não representa seu valor ou que desejam clareza antes de investir em gestão contínua.
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-3">
+                                <button onclick="requestService('Diagnóstico de Perfil')" class="bg-gold-gradient text-trio-black font-heading font-bold text-sm px-5 py-3 rounded-xl">
+                                    Solicitar Diagnóstico
+                                </button>
+                                <button onclick="toggleDeliverables('deliv-diag', this)" class="bg-trio-black border border-white/15 hover:border-trio-gold text-white font-heading font-semibold text-sm px-5 py-3 rounded-xl inline-flex items-center gap-2">
+                                    <span>Ocultar entregáveis</span>
+                                    <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="deliv-diag" class="lg:col-span-7 bg-trio-black/60 border border-white/10 rounded-2xl p-6">
+                            <h3 class="font-heading font-semibold text-sm uppercase tracking-wider text-trio-gold mb-4">Pontos avaliados e entregues:</h3>
+                            <div class="grid sm:grid-cols-2 gap-3 text-sm text-gray-200">
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Análise da bio e posicionamento</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Avaliação da identidade visual</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Revisão estratégica dos destaques</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Análise da organização geral do perfil</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Avaliação da clareza dos serviços oferecidos</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Observação da jornada do primeiro visitante</span></div>
+                                <div class="flex items-start gap-2.5 sm:col-span-2"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Plano de ação com recomendações práticas e priorizadas</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Serviço 3: Google Meu Negócio -->
+                <div class="bg-trio-card border border-white/10 hover:border-trio-blue/50 rounded-3xl p-6 sm:p-10 transition-all">
+                    <div class="grid lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-trio-blue/15 text-trio-blue text-xs font-heading font-semibold">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i> Descoberta Local
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Google Meu Negócio</h2>
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                Organiza a presença da empresa nas buscas do Google e no Google Maps, facilitando que pessoas que já procuram pelos seus produtos ou serviços encontrem e escolham você.
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-3">
+                                <button onclick="requestService('Google Meu Negócio')" class="bg-gold-gradient text-trio-black font-heading font-bold text-sm px-5 py-3 rounded-xl">
+                                    Otimizar meu Google
+                                </button>
+                                <button onclick="toggleDeliverables('deliv-gmn', this)" class="bg-trio-black border border-white/15 hover:border-trio-gold text-white font-heading font-semibold text-sm px-5 py-3 rounded-xl inline-flex items-center gap-2">
+                                    <span>Ocultar entregáveis</span>
+                                    <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="deliv-gmn" class="lg:col-span-7 bg-trio-black/60 border border-white/10 rounded-2xl p-6">
+                            <h3 class="font-heading font-semibold text-sm uppercase tracking-wider text-trio-gold mb-4">Estruturação de presença local:</h3>
+                            <div class="grid sm:grid-cols-2 gap-3 text-sm text-gray-200">
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Organização completa das informações da empresa</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Revisão estratégica de categorias</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Atualização de endereço, horários e canais</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Orientação sobre fotos e apresentação visual</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Produção e organização de atualizações no perfil</span></div>
+                                <div class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Estratégia para conquistar e responder avaliações</span></div>
+                                <div class="flex items-start gap-2.5 sm:col-span-2"><i data-lucide="check" class="w-4 h-4 text-trio-gold mt-0.5 shrink-0"></i><span>Acompanhamento de oportunidades de contato local</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Serviço 4: Criação de Sites (Visão Geral + Redirecionamento para página Site) -->
+                <div class="bg-gradient-to-br from-trio-card to-trio-graphite border border-gold-subtle rounded-3xl p-6 sm:p-10">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="space-y-3 max-w-2xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-trio-green/15 text-trio-green text-xs font-heading font-semibold">
+                                <i data-lucide="globe" class="w-4 h-4"></i> Estrutura Própria
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Criação de Sites (Hot Site, Mini Site e Site Completo)</h2>
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                Não dependa apenas dos algoritmos das redes sociais. Desenvolvemos sites responsivos e sob medida para o momento atual e o orçamento do seu negócio.
+                            </p>
+                        </div>
+                        <div class="shrink-0">
+                            <button onclick="navigateTo('site')" class="inline-flex items-center gap-2.5 bg-gold-gradient text-trio-black font-heading font-bold px-6 py-4 rounded-xl shadow-lg shadow-trio-gold/20">
+                                <span>Comparar formatos de Site</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 3: SITE (SOLUÇÕES WEB & SIMULADOR)                 -->
+        <!-- ========================================================= -->
+        <section id="page-site" class="page-view">
+            <div class="ambient-glow pt-12 pb-12 border-b border-white/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-trio-gold">Soluções Web</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">Um site para cada fase do seu negócio</h1>
+                    <p class="text-gray-300 mt-4 text-base sm:text-lg">
+                        Escolha entre três formatos objetivos, responsivos e estrategicamente estruturados para apresentar sua marca com credibilidade.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Comparativo dos 3 Formatos -->
+            <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                    <!-- 1. Hot Site -->
+                    <div class="bg-trio-card border border-white/10 border-gold-glow rounded-3xl p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-trio-orange/15 text-trio-orange text-xs font-heading font-bold uppercase">Campanhas & Ações</span>
+                                <i data-lucide="zap" class="w-6 h-6 text-trio-gold"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold text-white">Hot Site</h2>
+                            <p class="text-sm text-gray-400 mt-2">Página criada para uma ação específica, concentrando toda a atenção do visitante em uma única mensagem.</p>
+
+                            <div class="my-6 border-t border-white/10 pt-6 space-y-3 text-sm text-gray-200">
+                                <p class="font-heading font-semibold text-xs uppercase tracking-wider text-trio-gold">Indicado para:</p>
+                                <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold shrink-0"></i><span>Lançamentos de produtos ou serviços</span></div>
+                                <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold shrink-0"></i><span>Campanhas sazonais e promoções</span></div>
+                                <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold shrink-0"></i><span>Eventos, workshops e ofertas diretas</span></div>
+                                <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold shrink-0"></i><span>Estrutura objetiva focada em conversão</span></div>
+                            </div>
+                        </div>
+
+                        <button onclick="requestService('Hot Site')" class="w-full py-3.5 rounded-xl bg-trio-black hover:bg-trio-gray border border-trio-gold/40 text-white font-heading font-bold text-sm transition-colors">
+                            Escolher Hot Site
+                        </button>
+                    </div>
+
+                    <!-- 2. Mini Site (Destaque Acessível) -->
+                    <div class="bg-gradient-to-b from-trio-card to-trio-graphite border-2 border-trio-gold rounded-3xl p-8 flex flex-col justify-between relative shadow-2xl shadow-trio-gold/10">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold-gradient text-trio-black text-xs font-heading font-extrabold uppercase px-4 py-1 rounded-full">
+                            Essencial & Econômico
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-trio-green/15 text-trio-green text-xs font-heading font-bold uppercase">Presença Enxuta</span>
+                                <i data-lucide="smartphone" class="w-6 h-6 text-trio-gold"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold text-white">Mini Site</h2>
+                            <p class="text-sm text-gray-300 mt-2">A versão econômica para quem quer ter um site profissional e sair da dependência exclusiva das redes sociais.</p>
+
+                            <div class="my-6 border-t border-white/10 pt-6 space-y-3 text-sm text-gray-200">
+                                <p class="font-heading font-semibold text-xs uppercase tracking-wider text-trio-gold">O que inclui:</p>
+                                <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold shrink-0"></i><span>Apresentação clara de quem é o negócio</span></div>
+                                <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold shrink-0"></i><span>Lista objetiva dos serviços oferecidos</span></div>
+                                <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold shrink-0"></i><span>Botões diretos para WhatsApp e redes</span></div>
+                                <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold shrink-0"></i><span>Estrutura leve, rápida e fácil de navegar</span></div>
+                            </div>
+                        </div>
+
+                        <button onclick="requestService('Mini Site')" class="w-full py-3.5 rounded-xl bg-gold-gradient text-trio-black font-heading font-bold text-sm shadow-lg shadow-trio-gold/20">
+                            Escolher Mini Site
+                        </button>
+                    </div>
+
+                    <!-- 3. Site Completo -->
+                    <div class="bg-trio-card border border-white/10 border-gold-glow rounded-3xl p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-trio-blue/15 text-trio-blue text-xs font-heading font-bold uppercase">Amplo & Escalável</span>
+                                <i data-lucide="layers" class="w-6 h-6 text-trio-gold"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold text-white">Site Completo</h2>
+                            <p class="text-sm text-gray-400 mt-2">Solução completa para empresas que precisam organizar diferentes informações, serviços, conteúdos e canais.</p>
+
+                            <div class="my-6 border-t border-white/10 pt-6 space-y-3 text-sm text-gray-200">
+                                <p class="font-heading font-semibold text-xs uppercase tracking-wider text-trio-gold">Diferenciais estruturais:</p>
+                                <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold shrink-0"></i><span>Páginas específicas para cada objetivo</span></div>
+                                <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold shrink-0"></i><span>Aprofundamento da história e autoridade</span></div>
+                                <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold shrink-0"></i><span>Espaço para artigos, conteúdos e formulários</span></div>
+                                <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-trio-gold shrink-0"></i><span>Preparado para evoluir conforme a empresa cresce</span></div>
+                            </div>
+                        </div>
+
+                        <button onclick="requestService('Site Completo')" class="w-full py-3.5 rounded-xl bg-trio-black hover:bg-trio-gray border border-trio-gold/40 text-white font-heading font-bold text-sm transition-colors">
+                            Escolher Site Completo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Simulador / Quiz Interativo -->
+                <div class="mt-20 bg-trio-graphite border border-gold-subtle rounded-3xl p-6 sm:p-10 max-w-4xl mx-auto">
+                    <div class="text-center mb-8">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-widest text-trio-gold">
+                            <i data-lucide="help-circle" class="w-4 h-4"></i> Simulador Rápido
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Qual formato ideal para o seu negócio?</h2>
+                        <p class="text-sm text-gray-400 mt-1">Selecione o seu objetivo principal abaixo para receber nossa recomendação imediata.</p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-4" id="quiz-options">
+                        <button onclick="selectQuizOption('hotsite')" id="quiz-btn-hotsite" class="quiz-opt text-left p-5 rounded-2xl bg-trio-card border border-white/10 hover:border-trio-gold transition-all">
+                            <span class="text-xs font-heading font-bold text-trio-orange uppercase">Objetivo A</span>
+                            <p class="font-heading font-semibold text-white mt-1">Divulgar uma oferta, evento ou lançamento específico</p>
+                        </button>
+
+                        <button onclick="selectQuizOption('minisite')" id="quiz-btn-minisite" class="quiz-opt text-left p-5 rounded-2xl bg-trio-card border border-white/10 hover:border-trio-gold transition-all">
+                            <span class="text-xs font-heading font-bold text-trio-green uppercase">Objetivo B</span>
+                            <p class="font-heading font-semibold text-white mt-1">Ter um cartão de visitas digital completo e econômico</p>
+                        </button>
+
+                        <button onclick="selectQuizOption('site')" id="quiz-btn-site" class="quiz-opt text-left p-5 rounded-2xl bg-trio-card border border-white/10 hover:border-trio-gold transition-all">
+                            <span class="text-xs font-heading font-bold text-trio-blue uppercase">Objetivo C</span>
+                            <p class="font-heading font-semibold text-white mt-1">Estruturar vários serviços, páginas e conteúdos da marca</p>
+                        </button>
+                    </div>
+
+                    <!-- Resultado do Quiz -->
+                    <div id="quiz-result" class="hidden mt-6 bg-trio-black/80 border border-trio-gold/40 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-heading font-bold uppercase tracking-wider text-trio-gold">Recomendação da Trio Digital:</span>
+                            <h3 id="quiz-result-title" class="text-xl font-bold text-white mt-1">Mini Site</h3>
+                            <p id="quiz-result-desc" class="text-sm text-gray-300 mt-1">Descrição da recomendação.</p>
+                        </div>
+                        <button id="quiz-result-cta" onclick="requestService('Mini Site')" class="shrink-0 bg-gold-gradient text-trio-black font-heading font-bold text-sm px-6 py-3 rounded-xl">
+                            Solicitar este formato
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 4: SOBRE A TRIO                                    -->
+        <!-- ========================================================= -->
+        <section id="page-sobre" class="page-view">
+            <div class="ambient-glow pt-12 pb-12 border-b border-white/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-trio-gold">Quem Somos</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">Sobre a Trio Digital</h1>
+                    <p class="text-gray-300 mt-4 text-base sm:text-lg">
+                        Transformamos as características únicas de cada negócio em uma comunicação capaz de aproximar marcas das pessoas certas.
+                    </p>
+                </div>
+            </div>
+
+            <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+                <!-- Propósito e Posicionamento -->
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-5">
+                        <span class="text-xs font-heading font-bold uppercase tracking-widest text-trio-gold">Nosso Propósito</span>
+                        <h2 class="text-3xl font-bold text-white">Aproximar negócios das pessoas que precisam encontrar, confiar e escolher o que oferecem.</h2>
+                        <p class="text-gray-300 leading-relaxed">
+                            A Trio Digital acredita que uma presença digital eficiente não depende apenas de estar nas redes sociais ou possuir um site. É necessário comunicar o valor do negócio de forma organizada, coerente e fácil de compreender.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed">
+                            Nossa proposta não é aplicar uma fórmula pronta. Começamos pela compreensão da história e realidade de cada cliente para transformar ideias em caminhos práticos de comunicação.
+                        </p>
+                    </div>
+
+                    <div class="bg-trio-card border border-gold-subtle rounded-3xl p-8 space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-trio-gold/15 text-trio-gold flex items-center justify-center shrink-0 mt-1">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg text-white">Tom de Voz Próximo e Humano</h3>
+                                <p class="text-sm text-gray-400 mt-1">Falamos com clareza e evitamos complicar assuntos que podem ser explicados de forma simples. Segurança sem arrogância.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-trio-gold/15 text-trio-gold flex items-center justify-center shrink-0 mt-1">
+                                <i data-lucide="handshake" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg text-white">Parceria Estratégica</h3>
+                                <p class="text-sm text-gray-400 mt-1">Organizamos prioridades e desenvolvemos soluções que respeitam a realidade financeira e operacional da sua empresa.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="font-heading font-bold text-white">Paulo Carvalho</p>
+                                <p class="text-xs text-trio-gold">Responsável pelo projeto • Trio Digital</p>
+                            </div>
+                            <span class="text-xs italic text-gray-400">"Sua presença digital começa aqui."</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Os 6 Diferenciais da Trio -->
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-trio-gold">Nossos Valores na Prática</span>
+                        <h2 class="text-3xl font-bold text-white mt-2">Os 6 Diferenciais da Trio</h2>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-trio-card border border-white/10 rounded-2xl p-6">
+                            <h3 class="font-heading font-bold text-lg text-trio-gold flex items-center gap-2">
+                                <i data-lucide="eye" class="w-5 h-5"></i> 1. Clareza
+                            </h3>
+                            <p class="text-sm text-gray-300 mt-2">O cliente entende o que está sendo feito e por que cada ação é importante para o seu negócio.</p>
+                        </div>
+
+                        <div class="bg-trio-card border border-white/10 rounded-2xl p-6">
+                            <h3 class="font-heading font-bold text-lg text-trio-gold flex items-center gap-2">
+                                <i data-lucide="heart-handshake" class="w-5 h-5"></i> 2. Proximidade
+                            </h3>
+                            <p class="text-sm text-gray-300 mt-2">O negócio é tratado como uma parceria verdadeira, nunca como apenas mais um contrato.</p>
+                        </div>
+
+                        <div class="bg-trio-card border border-white/10 rounded-2xl p-6">
+                            <h3 class="font-heading font-bold text-lg text-trio-gold flex items-center gap-2">
+                                <i data-lucide="wallet" class="w-5 h-5"></i> 3. Acessibilidade
+                            </h3>
+                            <p class="text-sm text-gray-300 mt-2">Soluções pensadas para atender diferentes níveis de investimento e maturidade digital.</p>
+                        </div>
+
+                        <div class="bg-trio-card border border-white/10 rounded-2xl p-6">
+                            <h3 class="font-heading font-bold text-lg text-trio-gold flex items-center gap-2">
+                                <i data-lucide="sliders" class="w-5 h-5"></i> 4. Personalização
+                            </h3>
+                            <p class="text-sm text-gray-300 mt-2">A estratégia parte da realidade e da identidade de cada empresa, sem receitas genéricas.</p>
+                        </div>
+
+                        <div class="bg-trio-card border border-white/10 rounded-2xl p-6">
+                            <h3 class="font-heading font-bold text-lg text-trio-gold flex items-center gap-2">
+                                <i data-lucide="compass" class="w-5 h-5"></i> 5. Direção
+                            </h3>
+                            <p class="text-sm text-gray-300 mt-2">Organizamos prioridades para que você saiba exatamente qual deve ser o próximo passo.</p>
+                        </div>
+
+                        <div class="bg-trio-card border border-white/10 rounded-2xl p-6">
+                            <h3 class="font-heading font-bold text-lg text-trio-gold flex items-center gap-2">
+                                <i data-lucide="activity" class="w-5 h-5"></i> 6. Movimento
+                            </h3>
+                            <p class="text-sm text-gray-300 mt-2">Ideias transformadas em ações práticas, conteúdo, páginas e melhorias visíveis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 5: CONTEÚDOS (BLOG & NEWSLETTER)                   -->
+        <!-- ========================================================= -->
+        <section id="page-conteudos" class="page-view">
+            <div class="ambient-glow pt-12 pb-12 border-b border-white/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-trio-gold">Educação & Estratégia</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">Conteúdos da Trio</h1>
+                    <p class="text-gray-300 mt-4 text-base sm:text-lg">
+                        Orientações práticas sobre presença digital, Google, consistência e resultados para pequenos e médios negócios.
+                    </p>
+                </div>
+            </div>
+
+            <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Filtros por Pilar de Conteúdo -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+                    <button onclick="filterArticles('todos', this)" class="article-filter-btn px-4 py-2 rounded-full text-xs font-heading font-bold bg-gold-gradient text-trio-black">Todos os Pilares</button>
+                    <button onclick="filterArticles('educacao', this)" class="article-filter-btn px-4 py-2 rounded-full text-xs font-heading font-semibold bg-trio-card text-gray-300 border border-white/10 hover:border-trio-gold">Dicas e Educação</button>
+                    <button onclick="filterArticles('resultados', this)" class="article-filter-btn px-4 py-2 rounded-full text-xs font-heading font-semibold bg-trio-card text-gray-300 border border-white/10 hover:border-trio-gold">Resultados e Benefícios</button>
+                    <button onclick="filterArticles('solucoes', this)" class="article-filter-btn px-4 py-2 rounded-full text-xs font-heading font-semibold bg-trio-card text-gray-300 border border-white/10 hover:border-trio-gold">Soluções da Trio</button>
+                </div>
+
+                <!-- Grid de Artigos -->
+                <div class="grid md:grid-cols-2 gap-8" id="articles-grid">
+                    <!-- Artigo 1 -->
+                    <article data-pillar="resultados" class="article-card bg-trio-card border border-white/10 border-gold-glow rounded-3xl p-7 flex flex-col justify-between transition-all">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-trio-blue/15 text-trio-blue text-xs font-heading font-semibold">Resultados e Benefícios</span>
+                                <span class="text-xs text-gray-400">4 min de leitura</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">Como o Google Meu Negócio coloca sua empresa na frente de quem já quer comprar</h2>
+                            <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+                                Quando um cliente busca um serviço na sua região, o Google Maps é a primeira vitrine. Veja como informações atualizadas e avaliações geram contatos reais.
+                            </p>
+                        </div>
+                        <button onclick="openArticleModal(0)" class="mt-6 inline-flex items-center gap-2 text-sm font-heading font-bold text-trio-gold hover:text-trio-goldLight">
+                            <span>Ler artigo completo</span>
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </button>
+                    </article>
+
+                    <!-- Artigo 2 -->
+                    <article data-pillar="educacao" class="article-card bg-trio-card border border-white/10 border-gold-glow rounded-3xl p-7 flex flex-col justify-between transition-all">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-trio-orange/15 text-trio-orange text-xs font-heading font-semibold">Dicas e Educação</span>
+                                <span class="text-xs text-gray-400">3 min de leitura</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">Consistência nas redes sociais: por que postar com intenção vale mais que postar todo dia</h2>
+                            <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+                                Publicar sem direção cansa o empreendedor e confunde o público. Descubra como organizar pautas que mostram o valor do seu trabalho com clareza.
+                            </p>
+                        </div>
+                        <button onclick="openArticleModal(1)" class="mt-6 inline-flex items-center gap-2 text-sm font-heading font-bold text-trio-gold hover:text-trio-goldLight">
+                            <span>Ler artigo completo</span>
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </button>
+                    </article>
+
+                    <!-- Artigo 3 -->
+                    <article data-pillar="solucoes" class="article-card bg-trio-card border border-white/10 border-gold-glow rounded-3xl p-7 flex flex-col justify-between transition-all">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-trio-green/15 text-trio-green text-xs font-heading font-semibold">Soluções da Trio</span>
+                                <span class="text-xs text-gray-400">3 min de leitura</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">Por que sua empresa precisa de um site mesmo já tendo perfil no Instagram</h2>
+                            <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+                                As redes sociais são ótimas para relacionamento, mas um site próprio organiza seus serviços, passa credibilidade e garante autonomia para sua marca.
+                            </p>
+                        </div>
+                        <button onclick="openArticleModal(2)" class="mt-6 inline-flex items-center gap-2 text-sm font-heading font-bold text-trio-gold hover:text-trio-goldLight">
+                            <span>Ler artigo completo</span>
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </button>
+                    </article>
+
+                    <!-- Artigo 4 -->
+                    <article data-pillar="educacao" class="article-card bg-trio-card border border-white/10 border-gold-glow rounded-3xl p-7 flex flex-col justify-between transition-all">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-trio-purple/15 text-trio-purple text-xs font-heading font-semibold">Dicas e Educação</span>
+                                <span class="text-xs text-gray-400">4 min de leitura</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white">Os 5 segundos iniciais: o que um visitante analisa ao entrar no seu perfil pela primeira vez</h2>
+                            <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+                                Bio confusa, destaques desatualizados e falta de contato direto afastam clientes. Aprenda os pontos essenciais de um bom diagnóstico de perfil.
+                            </p>
+                        </div>
+                        <button onclick="openArticleModal(3)" class="mt-6 inline-flex items-center gap-2 text-sm font-heading font-bold text-trio-gold hover:text-trio-goldLight">
+                            <span>Ler artigo completo</span>
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </button>
+                    </article>
+                </div>
+
+                <!-- Formulário de Newsletter -->
+                <div class="mt-20 bg-gradient-to-r from-trio-card via-trio-graphite to-trio-card border border-gold-subtle rounded-3xl p-8 sm:p-12">
+                    <div class="max-w-2xl mx-auto text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-trio-gold/15 border border-trio-gold/30 text-trio-gold flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="mail-open" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Receba dicas práticas de presença digital</h2>
+                        <p class="text-sm sm:text-base text-gray-300 mt-2">
+                            Assine a newsletter da Trio Digital e receba conteúdos diretos e aplicáveis para fortalecer a comunicação do seu negócio.
+                        </p>
+
+                        <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="mt-6 flex flex-col sm:flex-row gap-3">
+                            <input type="email" id="newsletter-email" required placeholder="Digite seu melhor e-mail..." class="flex-1 bg-trio-black border border-white/15 focus:border-trio-gold rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-500 focus:outline-none">
+                            <button type="submit" class="bg-gold-gradient text-trio-black font-heading font-bold text-sm px-6 py-3.5 rounded-xl shrink-0">
+                                Assinar Newsletter
+                            </button>
+                        </form>
+
+                        <!-- Confirmação visual da Newsletter -->
+                        <div id="newsletter-feedback" class="hidden mt-4 p-3.5 rounded-xl bg-trio-green/15 border border-trio-green/40 text-trio-green text-sm font-medium flex items-center justify-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            <span>Cadastro confirmado! Em breve você receberá novidades da Trio Digital.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 6: CONTATO                                         -->
+        <!-- ========================================================= -->
+        <section id="page-contato" class="page-view">
+            <div class="ambient-glow pt-12 pb-12 border-b border-white/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+                    <span class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-trio-gold">Vamos Conversar</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">Fale com a Trio Digital</h1>
+                    <p class="text-gray-300 mt-4 text-base sm:text-lg">
+                        Conte um pouco sobre o momento do seu negócio. O primeiro passo é escutar você e entender como podemos fortalecer sua presença digital.
+                    </p>
+                </div>
+            </div>
+
+            <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10">
+                    <!-- Informações Diretas e Assinatura -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-trio-card border border-white/10 rounded-3xl p-7 space-y-6">
+                            <div>
+                                <h2 class="text-xl font-bold text-white">Canais Oficiais</h2>
+                                <p class="text-sm text-gray-400 mt-1">Escolha o canal mais prático para iniciar nossa conversa.</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <a href="mailto:triodigitalcomercial@gmail.com" class="flex items-center gap-4 p-4 rounded-2xl bg-trio-black/60 border border-white/10 hover:border-trio-gold transition-colors">
+                                    <div class="w-11 h-11 rounded-xl bg-trio-gold/15 text-trio-gold flex items-center justify-center shrink-0">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="overflow-hidden">
+                                        <p class="text-xs text-gray-400">E-mail Comercial</p>
+                                        <p class="text-sm font-semibold text-white truncate">triodigitalcomercial@gmail.com</p>
+                                    </div>
+                                </a>
+
+                                <a href="https://www.instagram.com/triodigitalcomercial/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-trio-black/60 border border-white/10 hover:border-trio-gold transition-colors">
+                                    <div class="w-11 h-11 rounded-xl bg-trio-purple/15 text-trio-purple flex items-center justify-center shrink-0">
+                                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400">Instagram Oficial</p>
+                                        <p class="text-sm font-semibold text-white">@triodigitalcomercial</p>
+                                    </div>
+                                </a>
+
+                                <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20Trio%20Digital!%20Gostaria%20de%20conversar%20sobre%20a%20presen%C3%A7a%20digital%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-trio-black/60 border border-white/10 hover:border-trio-green transition-colors">
+                                    <div class="w-11 h-11 rounded-xl bg-trio-green/15 text-trio-green flex items-center justify-center shrink-0">
+                                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400">Atendimento Rápido</p>
+                                        <p class="text-sm font-semibold text-white">Conversar via WhatsApp</p>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <!-- Assinatura Institucional -->
+                            <div class="pt-6 border-t border-white/10">
+                                <p class="font-heading font-bold text-white">Trio Digital</p>
+                                <p class="text-xs text-trio-gold italic mt-0.5">Sua presença digital começa aqui.</p>
+                                <div class="mt-3 pt-3 border-t border-white/5">
+                                    <p class="text-sm font-semibold text-gray-200">Paulo Carvalho</p>
+                                    <p class="text-xs text-gray-400">Responsável pelo projeto</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulário Comercial Completo -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-trio-card border border-gold-subtle rounded-3xl p-7 sm:p-10">
+                            <h2 class="text-2xl font-bold text-white">Envie sua mensagem</h2>
+                            <p class="text-sm text-gray-400 mt-1 mb-6">Preencha os campos abaixo para registrarmos seu contato e retornarmos com atenção.</p>
+
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                                <div class="grid sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="lead-name" class="block text-xs font-heading font-semibold uppercase tracking-wider text-gray-300 mb-2">Nome completo *</label>
+                                        <input type="text" id="lead-name" required placeholder="Seu nome ou empresa" class="w-full bg-trio-black border border-white/15 focus:border-trio-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none">
+                                    </div>
+
+                                    <div>
+                                        <label for="lead-whatsapp" class="block text-xs font-heading font-semibold uppercase tracking-wider text-gray-300 mb-2">WhatsApp *</label>
+                                        <input type="tel" id="lead-whatsapp" required placeholder="(00) 00000-0000" class="w-full bg-trio-black border border-white/15 focus:border-trio-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="grid sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="lead-email" class="block text-xs font-heading font-semibold uppercase tracking-wider text-gray-300 mb-2">E-mail *</label>
+                                        <input type="email" id="lead-email" required placeholder="voce@suaempresa.com.br" class="w-full bg-trio-black border border-white/15 focus:border-trio-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none">
+                                    </div>
+
+                                    <div>
+                                        <label for="lead-service" class="block text-xs font-heading font-semibold uppercase tracking-wider text-gray-300 mb-2">Serviço de interesse *</label>
+                                        <select id="lead-service" required class="w-full bg-trio-black border border-white/15 focus:border-trio-gold rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+                                            <option value="Gestão de Redes Sociais">Gestão de Redes Sociais</option>
+                                            <option value="Diagnóstico de Perfil">Diagnóstico de Perfil</option>
+                                            <option value="Google Meu Negócio">Google Meu Negócio</option>
+                                            <option value="Hot Site">Hot Site</option>
+                                            <option value="Mini Site">Mini Site</option>
+                                            <option value="Site Completo">Site Completo</option>
+                                            <option value="Outro">Outro / Ainda não sei</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="lead-message" class="block text-xs font-heading font-semibold uppercase tracking-wider text-gray-300 mb-2">Mensagem *</label>
+                                    <textarea id="lead-message" rows="4" required placeholder="Conte brevemente sobre o seu negócio e o que deseja melhorar na sua presença digital..." class="w-full bg-trio-black border border-white/15 focus:border-trio-gold rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none"></textarea>
+                                </div>
+
+                                <button type="submit" id="contact-submit-btn" class="w-full bg-gold-gradient text-trio-black font-heading font-bold text-base py-4 rounded-xl shadow-lg shadow-trio-gold/20 flex items-center justify-center gap-2 transition-all">
+                                    <span>Enviar solicitação para a Trio</span>
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+
+                            <!-- Estado de Confirmação do Lead -->
+                            <div id="contact-success-box" class="hidden mt-6 bg-trio-black border border-trio-green/50 rounded-2xl p-6 space-y-3">
+                                <div class="flex items-center gap-3 text-trio-green">
+                                    <i data-lucide="check-circle-2" class="w-6 h-6 shrink-0"></i>
+                                    <h3 class="font-heading font-bold text-lg">Solicitação registrada com sucesso!</h3>
+                                </div>
+                                <p id="contact-success-summary" class="text-sm text-gray-300 leading-relaxed"></p>
+                                <button onclick="resetContactForm()" class="text-xs font-heading font-bold text-trio-gold hover:underline">
+                                    Enviar outra mensagem
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODAL DE LEITURA DE ARTIGOS ================= -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-trio-graphite border border-gold-subtle rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <span id="modal-article-tag" class="text-xs font-heading font-bold uppercase tracking-wider text-trio-gold">Pilar de Conteúdo</span>
+                <button onclick="closeArticleModal()" class="p-2 rounded-xl bg-trio-card text-gray-300 hover:text-white" aria-label="Fechar artigo">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+                <h2 id="modal-article-title" class="text-2xl sm:text-3xl font-bold text-white leading-snug">Título do Artigo</h2>
+                <div id="modal-article-body" class="space-y-4 text-gray-300 text-sm sm:text-base leading-relaxed">
+                    <!-- Conteúdo injetado via JS -->
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-trio-black/60 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-gray-400">Quer aplicar isso no seu negócio?</span>
+                <button onclick="closeArticleModal(); navigateTo('contato');" class="w-full sm:w-auto bg-gold-gradient text-trio-black font-heading font-bold text-xs px-5 py-2.5 rounded-xl">
+                    Fale com a Trio
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= BOTÃO FLUTUANTE WHATSAPP ================= -->
+    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20Trio%20Digital!%20Vim%20pelo%20site%20institucional%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener noreferrer" aria-label="Falar com a Trio no WhatsApp" class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-trio-green hover:bg-emerald-500 text-white font-heading font-bold text-sm px-4 py-3.5 rounded-full shadow-xl shadow-trio-green/30 transition-transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span class="hidden sm:inline">WhatsApp</span>
+    </a>
+
+    <!-- ================= RODAPÉ INSTITUCIONAL ================= -->
+    <footer class="bg-trio-black border-t border-white/10 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Coluna Marca -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-gold-gradient flex items-center justify-center text-trio-black font-heading font-extrabold">▶</div>
+                        <span class="font-heading font-extrabold text-xl tracking-wider text-white">TRIO <span class="text-trio-gold font-semibold text-sm tracking-[0.3em]">DIGITAL</span></span>
+                    </div>
+                    <p class="text-sm font-heading font-semibold text-trio-gold">Sua presença digital começa aqui.</p>
+                    <p class="text-sm text-gray-400 leading-relaxed max-w-md">
+                        A Trio Digital transforma o que torna cada negócio único em uma presença digital clara, profissional e estratégica.
+                    </p>
+                </div>
+
+                <!-- Navegação Rápida -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-white">Navegação</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><button onclick="navigateTo('inicio')" class="hover:text-trio-gold transition-colors">Início</button></li>
+                        <li><button onclick="navigateTo('servicos')" class="hover:text-trio-gold transition-colors">Serviços</button></li>
+                        <li><button onclick="navigateTo('site')" class="hover:text-trio-gold transition-colors">Site (Formatos Web)</button></li>
+                        <li><button onclick="navigateTo('sobre')" class="hover:text-trio-gold transition-colors">Sobre a Trio</button></li>
+                        <li><button onclick="navigateTo('conteudos')" class="hover:text-trio-gold transition-colors">Conteúdos</button></li>
+                        <li><button onclick="navigateTo('contato')" class="hover:text-trio-gold transition-colors">Contato</button></li>
+                    </ul>
+                </div>
+
+                <!-- Canais Oficiais -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-heading font-bold text-xs uppercase tracking-widest text-white">Canais Oficiais</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-trio-gold shrink-0"></i>
+                            <a href="mailto:triodigitalcomercial@gmail.com" class="hover:text-white transition-colors break-all">triodigitalcomercial@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="instagram" class="w-4 h-4 text-trio-gold shrink-0"></i>
+                            <a href="https://www.instagram.com/triodigitalcomercial/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">@triodigitalcomercial</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="bar-chart-2" class="w-4 h-4 text-trio-gold shrink-0"></i>
+                            <span class="text-xs text-gray-500">Ambiente preparado para mensuração (GTM)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Assinatura Institucional -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400 text-center sm:text-left">
+                <p>Trio Digital — Sua presença digital começa aqui. | <strong class="text-gray-200">Paulo Carvalho</strong> — Responsável pelo projeto</p>
+                <p>© <span id="current-year"></span> Trio Digital. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPTS DE INTERATIVIDADE ================= -->
+    <script>
+        // Inicializar ícones Lucide e ano atual
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        });
+
+        // Navegação SPA suave entre as 6 páginas
+        function navigateTo(pageId) {
+            // Esconder todas as páginas
+            document.querySelectorAll('.page-view').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Mostrar a página alvo
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Atualizar estado ativo nos links desktop e mobile
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.classList.add('text-white', 'bg-white/10');
+                    btn.classList.remove('text-gray-300');
+                } else {
+                    btn.classList.remove('text-white', 'bg-white/10');
+                    btn.classList.add('text-gray-300');
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+                if (btn.dataset.nav === pageId) {
+                    btn.classList.add('text-white', 'bg-white/10');
+                    btn.classList.remove('text-gray-300');
+                } else {
+                    btn.classList.remove('text-white', 'bg-white/10');
+                    btn.classList.add('text-gray-300');
+                }
+            });
+
+            // Fechar menu mobile se estiver aberto
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                toggleMobileMenu();
+            }
+
+            // Rolar suavemente para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle Menu Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+
+            menu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        // Expandir/Recolher entregáveis na página Serviços
+        function toggleDeliverables(containerId, btn) {
+            const el = document.getElementById(containerId);
+            const isHidden = el.classList.toggle('hidden');
+            btn.innerHTML = isHidden
+                ? '<span>Ver entregáveis</span><i data-lucide="chevron-down" class="w-4 h-4"></i>'
+                : '<span>Ocultar entregáveis</span><i data-lucide="chevron-up" class="w-4 h-4"></i>';
+            lucide.createIcons();
+        }
+
+        // Direcionar para Contato já com o serviço pré-selecionado
+        function requestService(serviceName) {
+            navigateTo('contato');
+            const select = document.getElementById('lead-service');
+            if (select) {
+                select.value = serviceName;
+            }
+        }
+
+        // Quiz / Simulador de Formato de Site
+        const quizData = {
+            hotsite: {
+                title: 'Hot Site',
+                desc: 'Ideal para ações pontuais, lançamentos, eventos ou ofertas promocionais com foco total em conversão rápida.',
+                service: 'Hot Site'
+            },
+            minisite: {
+                title: 'Mini Site',
+                desc: 'A solução econômica e enxuta para reunir quem você é, seus serviços e seus contatos fora das redes sociais.',
+                service: 'Mini Site'
+            },
+            site: {
+                title: 'Site Completo',
+                desc: 'Perfeito para empresas que desejam várias páginas, aprofundamento da marca e estrutura escalável.',
+                service: 'Site Completo'
+            }
+        };
+
+        function selectQuizOption(key) {
+            document.querySelectorAll('.quiz-opt').forEach(btn => {
+                btn.classList.remove('border-trio-gold', 'bg-trio-black');
+                btn.classList.add('border-white/10', 'bg-trio-card');
+            });
+
+            const activeBtn = document.getElementById('quiz-btn-' + key);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-white/10', 'bg-trio-card');
+                activeBtn.classList.add('border-trio-gold', 'bg-trio-black');
+            }
+
+            const data = quizData[key];
+            const resultBox = document.getElementById('quiz-result');
+            document.getElementById('quiz-result-title').textContent = data.title;
+            document.getElementById('quiz-result-desc').textContent = data.desc;
+            document.getElementById('quiz-result-cta').onclick = () => requestService(data.service);
+
+            resultBox.classList.remove('hidden');
+        }
+
+        // Filtro de Artigos por Pilar
+        function filterArticles(pillar, clickedBtn) {
+            document.querySelectorAll('.article-filter-btn').forEach(btn => {
+                btn.className = 'article-filter-btn px-4 py-2 rounded-full text-xs font-heading font-semibold bg-trio-card text-gray-300 border border-white/10 hover:border-trio-gold';
+            });
+            clickedBtn.className = 'article-filter-btn px-4 py-2 rounded-full text-xs font-heading font-bold bg-gold-gradient text-trio-black';
+
+            document.querySelectorAll('.article-card').forEach(card => {
+                if (pillar === 'todos' || card.dataset.pillar === pillar) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Conteúdo completo dos artigos para o Modal
+        const articlesContent = [
+            {
+                tag: 'Resultados e Benefícios',
+                title: 'Como o Google Meu Negócio coloca sua empresa na frente de quem já quer comprar',
+                paragraphs: [
+                    'Diferente das redes sociais, onde as pessoas estão navegando para se distrair ou se informar, quem pesquisa no Google já tem uma intenção clara: encontrar uma solução próxima e confiável.',
+                    'Um perfil bem estruturado no Google Meu Negócio garante que o horário de funcionamento, endereço, categorias de atuação e fotos transmitam profissionalismo imediato.',
+                    'Além disso, responder avaliações e manter atualizações frequentes aumenta a relevância local da empresa no Google Maps, transformando buscas em ligações, rotas e mensagens no WhatsApp.'
+                ]
+            },
+            {
+                tag: 'Dicas e Educação',
+                title: 'Consistência nas redes sociais: por que postar com intenção vale mais que postar todo dia',
+                paragraphs: [
+                    'Muitos pequenos e médios negócios acreditam que precisam publicar diariamente para ter resultados, mas acabam produzindo conteúdos sem conexão com o que realmente vendem.',
+                    'Na Trio Digital, trabalhamos com planejamento editorial intencional: equilibramos conteúdos educativos, provas de resultado, apresentação clara dos serviços e relacionamento.',
+                    'Quando cada post tem um propósito definido e mantém uma identidade visual coerente, o público compreende rapidamente o valor da marca e sente segurança para entrar em contato.'
+                ]
+            },
+            {
+                tag: 'Soluções da Trio',
+                title: 'Por que sua empresa precisa de um site mesmo já tendo perfil no Instagram',
+                paragraphs: [
+                    'Depender exclusivamente das redes sociais significa construir sua casa em terreno alugado: algoritmos mudam e informações importantes se perdem facilmente no feed.',
+                    'Um site funciona como a base oficial da sua marca na internet. Nele, o visitante encontra seus serviços organizados, entende seus diferenciais e acessa seus canais de contato sem distrações.',
+                    'Mesmo um Mini Site enxuto já eleva a percepção de autoridade do negócio e facilita que clientes vindos do Google ou de indicações tomem a decisão de compra.'
+                ]
+            },
+            {
+                tag: 'Dicas e Educação',
+                title: 'Os 5 segundos iniciais: o que um visitante analisa ao entrar no seu perfil pela primeira vez',
+                paragraphs: [
+                    'Quando alguém clica no seu perfil pela primeira vez, leva poucos segundos para decidir se continua explorando ou se procura outro fornecedor.',
+                    'Os primeiros pontos observados são: clareza na bio (o que você faz e para quem), facilidade no link de contato, organização dos destaques e coerência visual das últimas publicações.',
+                    'Por meio do Diagnóstico de Perfil, identificamos exatamente esses gargalos e entregamos um plano prático e priorizado para transformar visitantes em oportunidades comerciais.'
+                ]
+            }
+        ];
+
+        function openArticleModal(index) {
+            const article = articlesContent[index];
+            if (!article) return;
+
+            document.getElementById('modal-article-tag').textContent = article.tag;
+            document.getElementById('modal-article-title').textContent = article.title;
+            document.getElementById('modal-article-body').innerHTML = article.paragraphs
+                .map(p => `<p>${p}</p>`)
+                .join('');
+
+            const modal = document.getElementById('article-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeArticleModal() {
+            const modal = document.getElementById('article-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Submissão da Newsletter
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            const feedback = document.getElementById('newsletter-feedback');
+
+            if (emailInput.value.trim()) {
+                feedback.classList.remove('hidden');
+                emailInput.value = '';
+                lucide.createIcons();
+            }
+        }
+
+        // Submissão do Formulário de Contato (Simulação de registro de lead)
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('lead-name').value.trim();
+            const whatsapp = document.getElementById('lead-whatsapp').value.trim();
+            const email = document.getElementById('lead-email').value.trim();
+            const service = document.getElementById('lead-service').value;
+
+            const btn = document.getElementById('contact-submit-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span>Registrando contato...</span>';
+
+            setTimeout(() => {
+                document.getElementById('contact-form').classList.add('hidden');
+                const successBox = document.getElementById('contact-success-box');
+                const summary = document.getElementById('contact-success-summary');
+
+                summary.innerHTML = `Obrigado, <strong>${name}</strong>! Registramos seu interesse em <strong>${service}</strong>. Em breve nossa equipe entrará em contato pelo WhatsApp (<strong>${whatsapp}</strong>) ou e-mail (<strong>${email}</strong>).`;
+                successBox.classList.remove('hidden');
+                lucide.createIcons();
+            }, 500);
+        }
+
+        function resetContactForm() {
+            const form = document.getElementById('contact-form');
+            const btn = document.getElementById('contact-submit-btn');
+            form.reset();
+            btn.disabled = false;
+            btn.innerHTML = '<span>Enviar solicitação para a Trio</span><i data-lucide="send" class="w-4 h-4"></i>';
+            document.getElementById('contact-success-box').classList.add('hidden');
+            form.classList.remove('hidden');
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
